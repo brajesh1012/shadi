@@ -27,3 +27,5 @@ Route::get('/profile/{id}',
 [ProfileController::class,'show'])
 ->name('profile.view');
 
+Route::get('/admin/biodata/pdf', [App\Http\Controllers\Admin\BiodataController::class, 'generatePdf'])
+     ->name('admin.biodata.pdf');

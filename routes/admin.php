@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\EducationController;
 use App\Http\Controllers\Admin\OccupationController;
 use App\Http\Controllers\Admin\StateController;
 use App\Http\Controllers\Admin\CityController;
+use App\Http\Controllers\Admin\BiodataController;
 
 /*
 |--------------------------------------------------------------------------
@@ -47,6 +48,8 @@ Route::prefix('admin')->group(function () {
 		Route::resource('state', StateController::class)->names('admin.state');
 		Route::resource('city', CityController::class)->names('admin.city');
 
+		// PDF Generation
+		Route::get('/biodata/pdf', [BiodataController::class, 'generatePdf'])->name('admin.biodata.pdf');
 		
     });
 
